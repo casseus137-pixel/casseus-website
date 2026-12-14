@@ -395,6 +395,14 @@ section {
   display: block;
 }
 
+/* Portrait photo shown whole (both people, no face crop) */
+.card-photo-full {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  background: linear-gradient(160deg, #16323d, #0e222b);
+}
+
 .service-icon {
   width: 56px;
   height: 56px;
