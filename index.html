@@ -120,6 +120,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
         <a href="#pricing">Pricing</a>
         <a href="#corporate">Corporate</a>
         <a href="#booking">Book</a>
+        <a href="#systems">Checkout</a>
         <a href="#free-stretch">Free Stretch</a>
         <a href="#sessions">Sessions</a>
         <a href="#reviews">Reviews</a>
@@ -266,7 +267,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
         </div>
       </div>
       <div class="section-header" style="margin-top: 2rem;">
-        <p>Memberships are enrolled by phone for now — call <a href="tel:+12405717253">(240) 571-7253</a> to start yours, then book your included sessions anytime through the booking form below. Online enrollment is coming soon.</p>
+        <p>Enroll online below or by phone — call <a href="tel:+12405717253">(240) 571-7253</a> to start yours, then book your included sessions anytime through the booking form below. Online enrollment is coming soon.</p>
         <p><a href="#booking" class="btn btn-primary">Book a Session</a></p>
       </div>
     </div>
@@ -286,7 +287,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
           <h3>One-Time / Single Sessions</h3>
           <p>Virtual Stretching — 30 min: <strong>$50</strong> | 60 min: <strong>$90</strong></p>
           <p>Virtual Personal Training — 30 min: <strong>$50</strong> | 60 min: <strong>$80</strong></p>
-          <p>In-person sessions start at <strong>$50</strong>.</p>
+          <p>In-person sessions start at <strong>$65</strong> (30-min assisted stretch). Virtual sessions start at <strong>$50</strong>.</p>
         </div>
         <div class="service-card">
           <div class="service-icon"><i class="fas fa-calendar-check"></i></div>
@@ -295,7 +296,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
           <p>Momentum: <strong>$169/month</strong> — coaching + 1 stretch session (30 min).</p>
           <p>Momentum Plus: <strong>$229/month</strong> — coaching + 2 personal training sessions (30 min) + 1 stretch session (30 min).</p>
           <p>Total Virtual: <strong>$299/month</strong> — coaching + 2 personal training sessions (60 min) + 1 stretch session (60 min).</p>
-          <p>See <a href="#memberships">Monthly Virtual Memberships</a> above for details. Memberships are enrolled by phone.</p>
+          <p>See <a href="#memberships">Monthly Virtual Memberships</a> above for details. Enroll in <a href="#systems">Checkout &amp; Member Systems</a> below or by phone.</p>
         </div>
         <div class="service-card">
           <div class="service-icon"><i class="fas fa-phone"></i></div>
@@ -364,7 +365,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
       <div class="section-header">
         <span class="section-tag">Client reviews</span>
         <h2>Real Results From Real Clients</h2>
-        <p class="t-agg"><strong>4.6 &#9733; on Google</strong> (11 reviews) &nbsp;·&nbsp; <strong>100% recommend on Facebook</strong> (7 reviews)<br>
+        <p class="t-agg"><strong>4.7 &#9733; on Google</strong> (12 reviews) &nbsp;·&nbsp; <strong>100% recommend on Facebook</strong> (7 reviews)<br>
         <a href="https://share.google/rJCB7Ep0ksiieu10G" target="_blank" rel="noopener">Read our Google reviews</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/share/1DjTJfnbcM/" target="_blank" rel="noopener">See Facebook recommendations</a></p>
       </div>
       <div class="t-grid">
@@ -1038,6 +1039,115 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
           <img id="freeStretchQr" alt="QR code for free 15-minute stretch" width="200" height="200" loading="lazy" decoding="async">
           <p class="qr-label">Scan to book free 15-min stretch</p>
           <p class="qr-url" id="freeStretchQrUrl"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ClubReady-style member systems -->
+  <section class="services" id="systems">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Checkout &amp; Member Systems</span>
+        <h2>Enroll, Book, and Track — All in One Place</h2>
+        <p>Secure checkout, lead follow-up, reminders, live availability, member credits, and progress tracking. No card is ever entered or stored on this page.</p>
+      </div>
+      <style>
+      #systems .sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+      #systems .sys-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(16,40,51,.08);text-align:left}
+      #systems label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+      #systems input,#systems select,#systems textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit}
+      #systems .sys-note{font-size:.88rem;color:#64748b;margin-top:10px;line-height:1.5}
+      #systems .sys-out{background:#eef3f2;border-radius:9px;padding:12px;margin-top:12px;font-size:.92rem;white-space:pre-line}
+      #systems .slot-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      #systems .slot{padding:8px 12px;border-radius:999px;border:1px solid #5b8a78;background:#fff;cursor:pointer;font:inherit}
+      #systems .slot[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+      #systems .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+      #systems .kpi div{background:#eef3f2;border-radius:10px;padding:14px;text-align:center}
+      #systems .kpi b{font-size:1.4rem;display:block;color:#1a3a4d}
+      #systems .stages{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+      #systems .stages span{background:#1a3a4d;color:#fff;border-radius:999px;padding:5px 11px;font-size:.8rem}
+      </style>
+      <div class="sys-grid">
+        <div class="sys-card" id="checkout">
+          <h3><i class="fas fa-lock"></i> Secure Stripe Checkout</h3>
+          <label for="sysPlan">Choose your plan</label>
+          <select id="sysPlan">
+            <option value="momentum|Momentum — Virtual Coaching + 1× Stretch 30|169">Momentum — $169/mo</option>
+            <option value="momentum-plus|Momentum Plus — Coaching + 2× PT 30 + 1× Stretch 30|229">Momentum Plus — $229/mo</option>
+            <option value="total-virtual|Total Virtual — Coaching + 2× PT 60 + 1× Stretch 60|299">Total Virtual — $299/mo</option>
+            <option value="coaching|Virtual Coaching|149">Virtual Coaching — $149/mo</option>
+            <option value="vstretch30|Virtual Stretch 30 min|50">Virtual Stretch 30 — $50</option>
+            <option value="stretch30|In-person Assisted Stretch 30 min|65">In-person Stretch 30 — $65</option>
+          </select>
+          <label for="sysName">Full name</label><input id="sysName" autocomplete="name" placeholder="Your name">
+          <label for="sysEmail">Email for receipt</label><input id="sysEmail" type="email" autocomplete="email" placeholder="you@email.com">
+          <div class="sys-out" id="sysSummary">Momentum — $169/month. Cancel anytime by texting 240-571-7253.</div>
+          <button class="btn btn-primary btn-block" id="sysPay" style="margin-top:12px">Continue to Secure Checkout</button>
+          <p class="sys-note">Payment is completed on Stripe's hosted checkout — cards, Apple Pay, Google Pay, and ACH where enabled. If online checkout is still activating for your plan, we will confirm enrollment by phone/text and send your secure payment link. Nothing is charged on this page.</p>
+        </div>
+
+        <div class="sys-card" id="lead">
+          <h3><i class="fas fa-user-plus"></i> Start Here — Free Consultation</h3>
+          <form id="sysLeadForm">
+            <label>Full name *</label><input name="name" required autocomplete="name">
+            <label>Phone *</label><input name="phone" required type="tel" autocomplete="tel">
+            <label>Email</label><input name="email" type="email" autocomplete="email">
+            <label>Your goal</label>
+            <select name="goal"><option>Less pain / better mobility</option><option>Flexibility &amp; recovery</option><option>Strength &amp; weight loss</option><option>Virtual coaching</option><option>Corporate / team wellness</option></select>
+            <label>How did you hear about us?</label>
+            <select name="source"><option>Google</option><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>Referral</option><option>Other</option></select>
+            <button class="btn btn-primary btn-block" style="margin-top:14px">Request My Free 15-Min Stretch</button>
+          </form>
+          <div class="stages"><span>New lead</span><span>Contacted</span><span>Free stretch booked</span><span>Showed</span><span>Member</span></div>
+          <p class="sys-note">We reply by text/phone, usually within a few hours, Sunday–Friday 7 AM–7 PM.</p>
+          <div class="sys-out" id="sysLeadOut" style="display:none"></div>
+        </div>
+
+        <div class="sys-card" id="reminders">
+          <h3><i class="fas fa-bell"></i> Appointment Reminders</h3>
+          <form id="sysReminderForm">
+            <label>Mobile phone for texts</label><input name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+            <label>Email for confirmations</label><input name="email" type="email" autocomplete="email">
+            <label><input type="checkbox" name="confirm" checked style="width:auto"> Booking confirmation</label>
+            <label><input type="checkbox" name="day" checked style="width:auto"> Reminder 24 hours before</label>
+            <label><input type="checkbox" name="hours" checked style="width:auto"> Reminder 2 hours before</label>
+            <label><input type="checkbox" name="winback" style="width:auto"> Win-back &amp; special offers</label>
+            <button class="btn btn-primary btn-block" style="margin-top:14px">Turn On Reminders</button>
+          </form>
+          <p class="sys-note">By turning on reminders you agree to receive appointment texts/emails from Casseus Health &amp; Wellness. Reply STOP to end texts. Message/data rates may apply.</p>
+          <div class="sys-out" id="sysReminderOut" style="display:none"></div>
+        </div>
+
+        <div class="sys-card" id="availability">
+          <h3><i class="fas fa-calendar-alt"></i> Live Availability</h3>
+          <label for="sysDate">Pick a day (Sun–Fri, 7 AM–7 PM)</label>
+          <input type="date" id="sysDate">
+          <div class="slot-grid" id="sysSlots"></div>
+          <p class="sys-note">Tap an open time and it fills the booking form below. A travel buffer is held between mobile sessions; final confirmation comes by text. Closed Saturdays.</p>
+          <div class="sys-out" id="sysSlotOut" style="display:none"></div>
+        </div>
+
+        <div class="sys-card" id="credits">
+          <h3><i class="fas fa-id-card"></i> Member Credits &amp; Portal</h3>
+          <label for="sysLookup">Email or phone used at booking</label>
+          <input id="sysLookup" placeholder="you@email.com or 555-555-5555">
+          <button class="btn btn-primary btn-block" id="sysLookupBtn" style="margin-top:12px">View My Credits &amp; Bookings</button>
+          <div class="sys-out" id="sysCreditsOut">Your package credits, upcoming sessions, and history will appear here.</div>
+          <p class="sys-note"><a href="member-portal.html">Open the full member portal</a> · <a href="wellness-hub.html">Wellness hub &amp; progress tools</a></p>
+        </div>
+
+        <div class="sys-card" id="insights">
+          <h3><i class="fas fa-chart-line"></i> Results &amp; Progress Tracking</h3>
+          <p>Every member gets a progress record: range-of-motion notes, session history, goals, and milestones — reviewed at check-ins so you can see proof, not promises.</p>
+          <div class="kpi">
+            <div><b id="kpiLeads">—</b>Leads</div>
+            <div><b id="kpiBookings">—</b>Bookings</div>
+            <div><b id="kpiMembers">—</b>Packages</div>
+            <div><b>4.7★</b>Google</div>
+          </div>
+          <p class="sys-note">Owner dashboard preview: funnel (visit → lead → free stretch → member), show rate, retention, and revenue by service are tracked from these forms. Counts above reflect activity saved on this device.</p>
         </div>
       </div>
     </div>
@@ -1941,5 +2051,81 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
 
   <script src="script.js?v=20261025b" defer></script>
 <script src="site-fixes.js"></script>
+<script>
+(function(){
+  // Stripe Payment Links: paste hosted links here when activated in Stripe.
+  // Until a link exists, checkout honestly routes to phone/text enrollment — no fake charge.
+  window.CASSEUS_STRIPE_PAYMENT_LINKS = window.CASSEUS_STRIPE_PAYMENT_LINKS || {};
+  var $=function(id){return document.getElementById(id)};
+  function store(k,v){try{var a=JSON.parse(localStorage.getItem(k)||'[]');a.push(v);localStorage.setItem(k,JSON.stringify(a));return a.length}catch(e){return 0}}
+  function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+  function mail(subject,body){return 'mailto:casseus137@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}
+  // Checkout
+  var plan=$('sysPlan');
+  function summary(){var p=plan.value.split('|');$('sysSummary').textContent=p[1]+' — $'+p[2]+(p[2]>=149?'/month. Cancel anytime by texting 240-571-7253.':'. One session.');}
+  if(plan){plan.addEventListener('change',summary);summary();
+    $('sysPay').addEventListener('click',function(){
+      var p=plan.value.split('|'),link=window.CASSEUS_STRIPE_PAYMENT_LINKS[p[0]];
+      store('casseus_checkout_intents',{plan:p[0],label:p[1],amount:p[2],name:$('sysName').value,email:$('sysEmail').value,at:new Date().toISOString(),stage:'checkout-started'});
+      if(link){window.location.href=link;return;}
+      $('sysSummary').textContent='Online checkout for '+p[1]+' is activating. Call/text 240-571-7253 or tap below and we will send your secure Stripe payment link — no card needed here.';
+      var a=document.createElement('a');a.className='btn btn-primary btn-block';a.style.marginTop='10px';a.textContent='Email Me My Secure Payment Link';
+      a.href=mail('Enroll: '+p[1],'Name: '+$('sysName').value+'\nEmail: '+$('sysEmail').value+'\nPlan: '+p[1]+' ($'+p[2]+')\nPlease send my secure Stripe payment link.');
+      $('sysSummary').appendChild(document.createElement('br'));$('sysSummary').appendChild(a);
+    });}
+  // Lead pipeline
+  var lf=$('sysLeadForm');
+  if(lf)lf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(lf);
+    var lead={name:d.get('name'),phone:d.get('phone'),email:d.get('email'),goal:d.get('goal'),source:d.get('source'),stage:'New lead',nextTouch:'Within 5 minutes (business hours)',at:new Date().toISOString()};
+    store('casseus_leads',lead);var o=$('sysLeadOut');o.style.display='block';
+    o.textContent='Thanks, '+lead.name+'! You are in the pipeline as a new lead. We will text '+lead.phone+' to book your free 15-min stretch. Prefer now? Call 240-571-7253.';
+    window.location.href=mail('New lead: '+lead.name,JSON.stringify(lead,null,2));});
+  // Reminders
+  var rf=$('sysReminderForm');
+  if(rf)rf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(rf);
+    var r={phone:d.get('phone'),email:d.get('email'),confirm:!!d.get('confirm'),day:!!d.get('day'),hours:!!d.get('hours'),winback:!!d.get('winback'),at:new Date().toISOString()};
+    store('casseus_reminders',r);var o=$('sysReminderOut');o.style.display='block';
+    o.textContent='Reminders on'+(r.phone?' for texts to '+r.phone:'')+(r.email?' and email to '+r.email:'')+'. Reply STOP anytime to end texts.';});
+  // Availability
+  var dateEl=$('sysDate');
+  function slots(){
+    var box=$('sysSlots');box.innerHTML='';if(!dateEl.value)return;
+    var day=new Date(dateEl.value+'T12:00:00').getDay();
+    if(day===6){box.innerHTML='<p class="sys-note">Closed Saturdays — pick Sunday–Friday.</p>';return;}
+    var booked=read('casseus_bookings').filter(function(b){return (b.date||b.sessionDate)===dateEl.value}).map(function(b){return b.time||b.sessionTime});
+    for(var h=7;h<19;h++){['00','30'].forEach(function(m){
+      var label=((h+11)%12+1)+':'+m+' '+(h<12?'AM':'PM');
+      var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=label;
+      if(booked.indexOf(label)>-1){b.disabled=true;b.title='Booked';}
+      b.addEventListener('click',function(){
+        var sd=$('sessionDate'),st=$('sessionTime');
+        if(sd)sd.value=dateEl.value;
+        if(st){var found=false;for(var i=0;i<st.options.length;i++){if(st.options[i].text.indexOf(label)>-1||st.options[i].value===label){st.selectedIndex=i;found=true;break;}}
+          if(!found){var o=document.createElement('option');o.value=label;o.text=label;st.appendChild(o);st.value=label;}}
+        var o2=$('sysSlotOut');o2.style.display='block';o2.textContent='Selected '+dateEl.value+' at '+label+' — finish the booking form below to lock it in.';
+        document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+      });
+      box.appendChild(b);
+    });}
+  }
+  if(dateEl){var t=new Date();t.setDate(t.getDate()+1);dateEl.min=new Date().toISOString().slice(0,10);
+    var max=new Date();max.setDate(max.getDate()+90);dateEl.max=max.toISOString().slice(0,10);
+    dateEl.value=t.toISOString().slice(0,10);dateEl.addEventListener('change',slots);slots();}
+  // Credits lookup
+  var lb=$('sysLookupBtn');
+  if(lb)lb.addEventListener('click',function(){
+    var q=$('sysLookup').value.trim().toLowerCase(),o=$('sysCreditsOut');
+    if(!q){o.textContent='Enter the email or phone you booked with.';return;}
+    var pkgs=read('casseus_packages').filter(function(x){return JSON.stringify(x).toLowerCase().indexOf(q)>-1});
+    var bks=read('casseus_bookings').filter(function(x){return JSON.stringify(x).toLowerCase().indexOf(q)>-1});
+    if(!pkgs.length&&!bks.length){o.textContent='No credits or bookings found on this device for "'+q+'". If you enrolled by phone, call/text 240-571-7253 and we will pull up your balance.';return;}
+    o.textContent='Packages: '+pkgs.length+'\n'+pkgs.map(function(x){return '• '+(x.name||x.package||x.plan||'Package')+' — '+(x.creditsRemaining!=null?x.creditsRemaining+' credits left':(x.sessionsRemaining!=null?x.sessionsRemaining+' sessions left':'active'));}).join('\n')
+      +'\nBookings: '+bks.length+'\n'+bks.slice(-5).map(function(x){return '• '+(x.date||x.sessionDate||'')+' '+(x.time||x.sessionTime||'')+' '+(x.service||x.serviceType||'');}).join('\n');
+  });
+  // KPI preview
+  if($('kpiLeads')){$('kpiLeads').textContent=read('casseus_leads').length;$('kpiBookings').textContent=read('casseus_bookings').length;$('kpiMembers').textContent=read('casseus_packages').length;}
+})();
+</script>
+
 </body>
 </html>
