@@ -386,6 +386,15 @@ section {
   background: var(--white);
 }
 
+.card-photo {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  display: block;
+}
+
 .service-icon {
   width: 56px;
   height: 56px;
