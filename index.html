@@ -1157,13 +1157,6 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
         <div class="sys-card" id="insights">
           <h3><i class="fas fa-chart-line"></i> Results &amp; Progress Tracking</h3>
           <p>Every member gets a progress record: range-of-motion notes, session history, goals, and milestones — reviewed at check-ins so you can see proof, not promises.</p>
-          <div class="kpi">
-            <div><b id="kpiLeads">—</b>Leads</div>
-            <div><b id="kpiBookings">—</b>Bookings</div>
-            <div><b id="kpiMembers">—</b>Packages</div>
-            <div><b>4.7★</b>Google</div>
-          </div>
-          <p class="sys-note">Owner dashboard preview: funnel (visit → lead → free stretch → member), show rate, retention, and revenue by service are tracked from these forms. Counts above reflect activity saved on this device.</p>
         </div>
       </div>
     </div>
@@ -2142,8 +2135,6 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
     o.textContent='Packages: '+pkgs.length+'\n'+pkgs.map(function(x){return '• '+(x.name||x.package||x.plan||'Package')+' — '+(x.creditsRemaining!=null?x.creditsRemaining+' credits left':(x.sessionsRemaining!=null?x.sessionsRemaining+' sessions left':'active'));}).join('\n')
       +'\nBookings: '+bks.length+'\n'+bks.slice(-5).map(function(x){return '• '+(x.date||x.sessionDate||'')+' '+(x.time||x.sessionTime||'')+' '+(x.service||x.serviceType||'');}).join('\n');
   });
-  // KPI preview
-  if($('kpiLeads')){$('kpiLeads').textContent=read('casseus_leads').length;$('kpiBookings').textContent=read('casseus_bookings').length;$('kpiMembers').textContent=read('casseus_packages').length;}
 })();
 </script>
 
