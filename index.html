@@ -148,6 +148,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
       <div class="hero-badge">Mobile Personal Training • Tampa • Bradenton • Sarasota</div>
       <h1>Your Wellness.<br><span class="highlight">Your Mobility.</span><br>Your Results.</h1>
       <p class="hero-sub">Professional doorstep assisted stretching & personalized fitness programs. We come to you with the specialized stretch bench and expert guidance.</p>
+      <p class="hero-sub" style="font-weight:700">We come to you in Sarasota &amp; Bradenton — in-person from $65, virtual from $50, no membership contract. First 15-minute stretch free.</p>
       <div class="hero-cta">
         <a href="#booking" class="btn btn-primary">Book Free 15-Min Stretch</a>
         <a href="#pricing" class="btn btn-outline">View Packages</a>
@@ -372,6 +373,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
         <h2>Real Results From Real Clients</h2>
         <p class="t-agg"><strong>4.7 &#9733; on Google</strong> (12 reviews) &nbsp;·&nbsp; <strong>100% recommend on Facebook</strong> (7 reviews)<br>
         <a href="https://share.google/rJCB7Ep0ksiieu10G" target="_blank" rel="noopener">Read our Google reviews</a> &nbsp;·&nbsp; <a href="https://www.facebook.com/share/1DjTJfnbcM/" target="_blank" rel="noopener">See Facebook recommendations</a></p>
+      <p style="text-align:center;margin:10px 0 22px"><strong>4.7★ on Google</strong> — trained with Will? <a href="https://www.google.com/maps/search/?api=1&amp;query=Casseus+Health+%26+Wellness+Sarasota+FL" target="_blank" rel="noopener" style="font-weight:700;text-decoration:underline">Leave a Google review</a> and help the next neighbor find us.</p>
       </div>
       <div class="t-grid">
         <article class="t-card">
@@ -1925,46 +1927,6 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
     </div>
   </div>
 
-  <!-- Admin Login Modal (hidden from customers) -->
-  <div class="modal" id="adminLoginModal">
-    <div class="modal-content" style="max-width:400px;">
-      <button class="modal-close" id="adminLoginClose">&times;</button>
-      <h3>Admin Access</h3>
-      <p class="waiver-intro">This area is for authorized staff only. Customers cannot access reports.</p>
-      <div class="form-group">
-        <label for="adminPassword">Admin Password</label>
-        <input type="password" id="adminPassword" placeholder="Enter admin password" autocomplete="off">
-      </div>
-      <button class="btn btn-primary btn-block" id="adminLoginBtn">Unlock Admin Reports</button>
-      <p style="font-size:0.8rem;color:#64748b;margin-top:12px;text-align:center;">Reports are emailed only to casseus137@gmail.com</p>
-    </div>
-  </div>
-
-  <!-- Weekly Report Modal (Admin Only) -->
-  <div class="modal" id="weeklyReportModal">
-    <div class="modal-content modal-wide">
-      <button class="modal-close" id="weeklyReportClose">&times;</button>
-      <h3>Weekly Purchase & Waiver Report <span style="font-size:0.75rem;background:#1a3a4d;color:#fff;padding:3px 10px;border-radius:20px;vertical-align:middle;">ADMIN ONLY</span></h3>
-      <p class="waiver-intro">Summary of package purchases, liability waivers, and safety disclosures. This report is never shown to customers and is only sent to casseus137@gmail.com.</p>
-
-      <div class="report-controls">
-        <label for="reportWeek">Week of:</label>
-        <input type="date" id="reportWeek">
-        <button class="btn btn-primary" id="generateReportBtn" style="padding:10px 18px;font-size:0.9rem;">Generate Report</button>
-      </div>
-
-      <div id="weeklyReportContent">
-        <p class="empty-state">Select a week and click Generate Report.</p>
-      </div>
-
-      <div class="receipt-actions" style="margin-top:20px;">
-        <button class="btn btn-primary" id="emailWeeklyReportBtn"><i class="fas fa-envelope"></i> Email Report to casseus137@gmail.com</button>
-        <button class="btn btn-primary" id="printWeeklyReportBtn" style="background:var(--navy);"><i class="fas fa-print"></i> Print / Save Report</button>
-        <button class="btn btn-outline" id="closeWeeklyReportBtn" style="border-color:var(--navy);color:var(--navy);">Close</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Quarterly Survey Modal -->
   <div class="modal" id="surveyModal">
     <div class="modal-content">
@@ -2008,17 +1970,6 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
       <div id="renewalContent"></div>
       <button class="btn btn-primary btn-block" id="renewalAcceptBtn" style="margin-top:16px;">View Discounted Packages</button>
       <button class="btn btn-outline btn-block" id="renewalDismissBtn" style="margin-top:8px;border-color:var(--navy);color:var(--navy);">Maybe Later</button>
-    </div>
-  </div>
-
-  <!-- Business Insights (Admin) -->
-  <div class="modal" id="insightsModal">
-    <div class="modal-content modal-wide">
-      <button class="modal-close" id="insightsClose">&times;</button>
-      <h3>Business Insights &amp; Recommendations <span style="font-size:0.75rem;background:#1a3a4d;color:#fff;padding:3px 10px;border-radius:20px;">ADMIN</span></h3>
-      <p class="waiver-intro">Automated suggestions to grow Casseus Health &amp; Wellness. Updated from live booking and package data.</p>
-      <div id="insightsContent"></div>
-      <button class="btn btn-outline" id="insightsCloseBtn" style="border-color:var(--navy);color:var(--navy);margin-top:16px;">Close</button>
     </div>
   </div>
 
@@ -2067,7 +2018,7 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
   <!-- Success Toast -->
   <div class="toast" id="toast"></div>
 
-  <script src="script.js?v=20261025b" defer></script>
+  <script src="script.js?v=20261224" defer></script>
 <script src="site-fixes.js"></script>
 <script>
 (function(){
