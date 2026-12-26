@@ -247,10 +247,10 @@
     if (hasActivePackage()) {
       const name = getActivePackageName() || 'your package';
       banner.style.display = 'block';
-      banner.innerHTML = '<i class="fas fa-tag"></i> <strong>Package Bundle Discount Active:</strong> You have an active package (' + name + '). Enjoy <strong>10% off</strong> all shop products when purchased together.';
+      banner.innerHTML = '<i class="fas fa-tag"></i> <strong>Package Bundle Discount Active:</strong> You have an active package (' + name + '). Shop preview only — online ordering opening soon.';
     } else {
       banner.style.display = 'block';
-      banner.innerHTML = '<i class="fas fa-info-circle"></i> <strong>Bundle &amp; Save:</strong> Buy any training or stretch <a href="index.html#pricing" style="color:var(--teal-dark);font-weight:700;">package</a> and get <strong>10% off</strong> shop products. Discount applies automatically at checkout.';
+      banner.innerHTML = '<i class="fas fa-info-circle"></i> <strong>Bundle &amp; Save:</strong> Buy any training or stretch <a href="index.html#pricing" style="color:var(--teal-dark);font-weight:700;">package</a> — shop products are preview-only until online ordering opens.';
     }
   }
 
@@ -280,7 +280,7 @@
             <p class="product-desc">${p.desc}</p>
             <div class="product-footer">
               <div class="product-price">${formatMoney(price)}</div>
-              <button class="btn btn-primary btn-buy" data-id="${p.id}">Add to Cart</button>
+              <button class="btn btn-primary btn-buy" data-id="${p.id}">Preview — Opening Soon</button>
             </div>
           </div>
         </article>
