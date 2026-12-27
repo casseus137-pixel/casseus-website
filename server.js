@@ -212,9 +212,6 @@ function htmlResourceHints(pathname) {
   if (pathname === '/' || pathname === '/index.html') {
     links.unshift('</assets/538-hero.webp>; rel=preload; as=image; type=image/webp');
   }
-  if (pathname === '/store.html') {
-    links.push('</store.js>; rel=preload; as=script');
-  }
   return links;
 }
 
@@ -313,7 +310,7 @@ async function handleApi(req, res, pathname) {
     }
     try {
       const body = await readBody(req);
-      const kind = body.kind === 'shop' ? 'shop' : (body.kind === 'session' ? 'session' : 'package');
+      const kind = body.kind === 'session' ? 'session' : 'package';
       let session;
       if (kind === 'session') {
         session = await stripe.createSessionCheckout({
@@ -329,20 +326,6 @@ async function handleApi(req, res, pathname) {
             phone: body.phone || '',
             address: body.address || '',
             notes: (body.notes || '').slice(0, 200),
-          },
-        }, req);
-      } else if (kind === 'shop') {
-        session = await stripe.createShopCheckout({
-          items: body.items || [],
-          recurring: !!body.recurring,
-          customerEmail: body.email,
-          customerName: body.name,
-          successPath: '/store.html',
-          cancelPath: '/store.html',
-          metadata: {
-            phone: body.phone || '',
-            address: body.address || '',
-            affiliateRef: body.affiliateRef || '',
           },
         }, req);
       } else {

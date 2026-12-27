@@ -161,43 +161,6 @@ async function createPackageCheckout({ packageId, recurring, customerEmail, cust
   return stripeRequest('POST', '/v1/checkout/sessions', params);
 }
 
-async function createShopCheckout({ items, recurring, customerEmail, customerName, successPath, cancelPath, metadata }, req) {
-  if (!Array.isArray(items) || !items.length) {
-    throw Object.assign(new Error('Cart is empty'), { status: 400 });
-  }
-  const origin = publicOrigin(req);
-  const params = {
-    mode: recurring ? 'subscription' : 'payment',
-    success_url: origin + (successPath || '/store.html') + '?stripe=success&session_id={CHECKOUT_SESSION_ID}',
-    cancel_url: origin + (cancelPath || '/store.html') + '?stripe=cancel',
-    customer_email: customerEmail || undefined,
-    'automatic_payment_methods[enabled]': 'true',
-    'metadata[kind]': 'shop',
-    'metadata[customerName]': customerName || '',
-  };
-  if (metadata) {
-    Object.keys(metadata).forEach((k) => {
-      params['metadata[' + k + ']'] = String(metadata[k]).slice(0, 499);
-    });
-  }
-  items.slice(0, 20).forEach((item, i) => {
-    const qty = Math.max(1, Math.min(20, parseInt(item.qty, 10) || 1));
-    const amount = Math.round(Number(item.price) * 100);
-    if (!Number.isFinite(amount) || amount < 50) {
-      throw Object.assign(new Error('Invalid item price'), { status: 400 });
-    }
-    params['line_items[' + i + '][quantity]'] = qty;
-    params['line_items[' + i + '][price_data][currency]'] = 'usd';
-    params['line_items[' + i + '][price_data][unit_amount]'] = amount;
-    params['line_items[' + i + '][price_data][product_data][name]'] = String(item.name || 'Wellness product').slice(0, 120);
-    if (recurring) {
-      params['line_items[' + i + '][price_data][recurring][interval]'] = 'month';
-    }
-  });
-  Object.keys(params).forEach((k) => { if (params[k] === undefined) delete params[k]; });
-  return stripeRequest('POST', '/v1/checkout/sessions', params);
-}
-
 async function createSessionCheckout({ serviceType, location, date, time, customerEmail, customerName, successPath, cancelPath, metadata }, req) {
   const svc = SINGLES[serviceType];
   if (!svc) throw Object.assign(new Error('Unknown session type'), { status: 400 });
@@ -271,7 +234,6 @@ module.exports = {
   TRAVEL_ZONES,
   stripeConfigured,
   createPackageCheckout,
-  createShopCheckout,
   createSessionCheckout,
   retrieveSession,
   verifyWebhook,

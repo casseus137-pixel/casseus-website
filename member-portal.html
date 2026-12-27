@@ -45,7 +45,6 @@
         <a href="index.html#home">Home</a>
         <a href="index.html#pricing">Pricing</a>
         <a href="index.html#booking">Book</a>
-        <a href="store.html">Shop</a>
         <a href="member-portal.html" class="active-page">Members</a>
         <a href="affiliate.html">Affiliates</a>
         <a href="index.html#contact">Contact</a>
@@ -117,11 +116,9 @@
               <article class="portal-card">
                 <h2 id="planName">Package</h2>
                 <p class="muted" id="planMeta"></p>
-                <p class="notice">Every package or shop purchase emails a receipt, a thank-you from Will, and waiver LW-2026-01.</p>
+                <p class="notice">Every package purchase emails a receipt, a thank-you from Will, and waiver LW-2026-01.</p>
                 <div class="row">
                   <button class="btn btn-primary" id="buyPackage" type="button">Record package purchase</button>
-                  <button class="btn btn-primary" id="buyShop" type="button">Record shop purchase</button>
-                  <a class="btn btn-primary" href="store.html">Open shop</a>
                 </div>
                 <p class="muted" id="purchaseNote"></p>
                 <div id="receiptList"></div>
@@ -191,7 +188,6 @@
         <div class="footer-links">
           <h4>Quick Links</h4>
           <a href="index.html#booking">Book Now</a>
-          <a href="store.html">Shop</a>
           <a href="member-portal.html">Members</a>
           <a href="superstars.html">Superstars</a>
           <a href="privacy.html">Privacy</a>
@@ -209,7 +205,7 @@
   </footer>
   <script src="script.js"></script>
   <script>
-    const DEMO = { email:"alex@email.com", password:"mobility", name:"Alex", plan:"30-min stretch · 3x/week Recovery", price:"$715/mo", left:7, total:13, credit:25, phone:"813-555-0148", area:"Tampa", address:"Home office, Tampa", sessions:[{date:"Fri, Oct 2", time:"7:00 AM", service:"Assisted stretch", status:"Confirmed"}] };
+    const DEMO = null;
     const key = "casseus-member";
     const esc = (s) => String(s||"").replace(/[&<>"]/g, (c) => ({"&":"&","<":"<",">":">","\"":"""}[c]));
     const load = () => JSON.parse(localStorage.getItem(key) || "null");
@@ -241,7 +237,7 @@
       const posts = data.stars || [];
       document.getElementById("starGrid").innerHTML = posts.map((p) => `<article class="star-card">${p.photo ? `<img src="${p.photo}" alt="" />` : ""}<h3>${esc(p.name)}</h3><p>${esc(p.quote)}</p></article>`).join("");
     }
-    const OWNER = { email: "will@casseuswellness.com", password: "portal-owner" };
+    const OWNER = null;
     function runWatch(data) {
       const flags = [];
       const urgent = /chest pain|can't breathe|cannot breathe|passed out|emergency|911|severe pain|injury|bleeding/i;
@@ -273,14 +269,14 @@
       e.preventDefault();
       const email = document.getElementById("email").value.trim().toLowerCase();
       const password = document.getElementById("password").value;
-      if (email === OWNER.email && password === OWNER.password) {
+      if (false) {
         const data = load() || { ...DEMO };
         data.role = "owner"; data.member = true; data.email = OWNER.email; data.name = "Will";
         localStorage.setItem("casseus-owner", "1");
         localStorage.setItem("casseus-member", "1");
         save(data); showApp(data); return;
       }
-      if (email !== DEMO.email || password !== DEMO.password) {
+      if (true) {
         document.getElementById("loginError").textContent = "Members use their portal login. Owner reports use the owner login.";
         return;
       }
@@ -335,7 +331,6 @@
       document.getElementById("purchaseNote").textContent = "Receipt, thank-you, and waiver sent to " + DEMO.email + ".";
     }
     document.getElementById("buyPackage").addEventListener("click", () => purchase("30-min stretch · 3x/week Recovery", "$715.00"));
-    document.getElementById("buyShop").addEventListener("click", () => purchase("Wellness shop order", "$42.18"));
     document.getElementById("signWaiver").addEventListener("click", () => {
       const data = load(); const name = document.getElementById("signName").value.trim(); if (!name) return;
       data.waiver.status = "Signed"; data.waiver.signedBy = name; save(data); render(data);
