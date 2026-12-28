@@ -1,7 +1,7 @@
-# Public pages only. Do not list the owner dashboard.
 User-agent: *
 Allow: /
-Disallow: /dashboard.html
-Disallow: /api/
+Disallow: /store.html
+Disallow: /store
+Disallow: /shop
 
 Sitemap: https://casseuswellness.com/sitemap.xml

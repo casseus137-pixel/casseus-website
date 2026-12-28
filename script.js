@@ -484,9 +484,9 @@
       <p><strong>Package:</strong> ${pkg.name}</p>
       <p><strong>Monthly Investment:</strong> $${pkg.price.toLocaleString()}</p>
       <p><strong>Approx. Sessions:</strong> ${pkg.sessions}/month</p>
-      <p><strong>Includes:</strong> Specialized stretch bench setup, intake evaluation, 1-on-1 master trainer care.</p>
-      <p style="margin-top:12px;font-size:0.9rem;color:#64748b;">Travel fees: Tampa/Bradenton/Sarasota $0</p>
-      <p style="margin-top:8px;font-size:0.85rem;color:#64748b;" id="stripePayNote"><em>You will be redirected to Stripe Checkout to pay securely. If Stripe is not configured, demo mode is used.</em></p>
+      <p><strong>Includes:</strong> Specialized stretch bench setup, intake evaluation, 1-on-1 trainer care.</p>
+      <p style="margin-top:12px;font-size:0.9rem;color:#64748b;">Travel: Sarasota &amp; Bradenton $0</p>
+      <p style="margin-top:8px;font-size:0.85rem;color:#64748b;" id="payLaterNote"><em>No payment is taken online yet. This sends a request to Will; he confirms by phone/text and payment is arranged directly.</em></p>
     `;
     waiverStatus.innerHTML = `<i class="fas fa-check-circle"></i> Liability Waiver signed by <strong>${currentWaiverSignature.name}</strong>`;
     intakeStatus.innerHTML = `<i class="fas fa-check-circle"></i> Intake form completed by <strong>${currentIntakeData.fullName}</strong>`;
@@ -722,7 +722,7 @@
       <div class="receipt-doc">
         <div class="receipt-header">
           <h2>CASSEUS HEALTH & WELLNESS</h2>
-          <div class="receipt-sub">Mobile Personal Training · Tampa · Bradenton · Sarasota</div>
+          <div class="receipt-sub">Mobile Personal Training · Sarasota · Bradenton</div>
           <div class="receipt-sub">240-571-7253 · casseus137@gmail.com</div>
         </div>
 
@@ -763,7 +763,7 @@
             <p>Your package — <strong>${pkg.name}</strong> — is now active. You have approximately <strong>${pkg.sessions} sessions</strong> available this month. We’ve received your signed Liability Waiver & Safety Disclosure and your completed Client Intake Form. This information allows us to build a program that is safe, personalized, and focused on the results that matter most to you.</p>
             <p>Here’s what happens next:</p>
             <p>1. Use the booking section on our website to reserve your preferred weekly time slots (Sunday–Friday, 7:00 AM – 7:00 PM).<br>
-            2. We’ll come to your location in Tampa, Bradenton, or Sarasota with everything needed — including our specialized stretch bench when applicable.<br>
+            2. We’ll come to your location in Sarasota or Bradenton with everything needed — including our specialized stretch bench when applicable.<br>
             3. Each session is 1-on-1. You’ll receive focused attention so you can move better, feel stronger, and never plateau.</p>
             <p>If you have any questions before your first session, text or call <strong>240-571-7253</strong> or email <strong>casseus137@gmail.com</strong>. We’re here for you.</p>
             <p>Welcome to the Casseus family. Your wellness, your mobility, your results — start now.</p>
@@ -772,7 +772,7 @@
               Will Casseus<br>
               Owner & Mobile Personal Trainer<br>
               Casseus Health & Wellness<br>
-              NASM Certified Master Personal Trainer
+              NASM Certified Personal Trainer
             </p>
           </div>
         </div>
@@ -814,7 +814,7 @@
       affiliateRef: affRef || null,
       recurring: isRecurring,
       recurringInterval: isRecurring ? 'monthly' : null,
-      stripeSessionId: extras && extras.stripeSessionId,
+      
       paidVia: extras && extras.paidVia,
     });
     savePurchasedPackages(purchased);
@@ -867,83 +867,21 @@
     const isRecurring = !!(document.getElementById('packageRecurring') && document.getElementById('packageRecurring').checked);
 
     confirmPayment.disabled = true;
-    confirmPayment.textContent = 'Connecting to Stripe…';
+    confirmPayment.textContent = 'Sending request…';
     try {
-      const pending = {
-        packageId: selectedPackageId,
-        name: currentIntakeData.fullName,
-        email: currentIntakeData.email,
-        phone: currentIntakeData.phone,
-        recurring: isRecurring,
-        affiliateRef: affRef || null,
-        at: Date.now(),
-      };
-      sessionStorage.setItem('casseus_pending_checkout', JSON.stringify(pending));
-      const session = await apiFetch('/api/stripe/create-checkout-session', {
-        method: 'POST',
-        body: JSON.stringify({
-          kind: 'package',
-          packageId: selectedPackageId,
-          recurring: isRecurring,
-          email: currentIntakeData.email,
-          name: currentIntakeData.fullName,
-          phone: currentIntakeData.phone,
-          affiliateRef: affRef || '',
-        }),
-      });
-      if (session && session.url) {
-        window.location.href = session.url;
-        return;
-      }
-      throw new Error('No checkout URL returned');
+      const pending = {packageId:selectedPackageId,name:currentIntakeData.fullName,email:currentIntakeData.email,phone:currentIntakeData.phone,recurring:isRecurring,at:Date.now()};
+      try{const a=JSON.parse(localStorage.getItem('casseus_enrollment_requests')||'[]');a.push(pending);localStorage.setItem('casseus_enrollment_requests',JSON.stringify(a));}catch(_){}
+      showToast('Request sent — Will will confirm by phone/text. No payment taken online.', 'success');
+      paymentModal.classList.remove('open');
+      window.location.href='mailto:casseus137@gmail.com?subject='+encodeURIComponent('Package request: '+pkg.name)+'&body='+encodeURIComponent('Name: '+pending.name+' | Email: '+pending.email+' | Phone: '+pending.phone+' | Package: '+pkg.name+' ($'+pkg.price+') | Please confirm and tell me how to pay.');
     } catch (err) {
-      // Stripe not configured or API unreachable — keep demo activation
-      console.warn('Stripe checkout unavailable, using demo payment:', err.message);
-      showToast('Stripe not connected — activating in demo mode (no real charge).', 'error');
-      activatePurchasedPackage(selectedPackageId, { recurring: isRecurring, affiliateRef: affRef, paidVia: 'demo' });
+      showToast('Could not send request — call/text Will at 240-571-7253. No payment was taken.', 'error');
     } finally {
       confirmPayment.disabled = false;
-      confirmPayment.textContent = 'Pay securely with Stripe';
+      confirmPayment.textContent = 'Send Request to Will';
     }
   });
 
-  (async function handleStripeReturn() {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('stripe') === 'cancel') {
-        showToast('Checkout canceled. No charge was made.', 'error');
-        return;
-      }
-      if (params.get('stripe') !== 'success') return;
-      const sessionId = params.get('session_id');
-      if (!sessionId) return;
-      const result = await apiFetch('/api/stripe/session?session_id=' + encodeURIComponent(sessionId));
-      if (!result || !result.paid) {
-        showToast('Payment not confirmed yet. If you were charged, contact casseus137@gmail.com.', 'error');
-        return;
-      }
-      let pending = {};
-      try { pending = JSON.parse(sessionStorage.getItem('casseus_pending_checkout') || '{}'); } catch (_) {}
-      const pkgId = result.packageId || pending.packageId;
-      if (!pkgId || !PACKAGES[pkgId]) {
-        showToast('Payment received. We will confirm your package by email.', 'success');
-        return;
-      }
-      activatePurchasedPackage(pkgId, {
-        recurring: result.mode === 'subscription' || pending.recurring,
-        email: result.customer_email || pending.email,
-        name: pending.name,
-        phone: pending.phone,
-        affiliateRef: pending.affiliateRef,
-        stripeSessionId: sessionId,
-        paidVia: 'stripe',
-      });
-      sessionStorage.removeItem('casseus_pending_checkout');
-      history.replaceState({}, '', window.location.pathname);
-    } catch (e) {
-      /* ignore if API offline */
-    }
-  })();
 
   receiptClose.addEventListener('click', () => {
     receiptModal.classList.remove('open');
@@ -1247,7 +1185,7 @@
     const addr = (document.getElementById('corpAddress')?.value || '').toLowerCase();
     let miles = 10, zone = 'Bradenton area', feeNote = 'Confirm travel on your custom quote.';
     if (addr.includes('sarasota')) { miles = 15; zone = 'Sarasota'; feeNote = 'Travel fee $0 for the Sarasota zone.'; }
-    else if (addr.includes('tampa')) { miles = 45; zone = 'Tampa'; feeNote = '~45 mi from hub.'; }
+    else if (addr.includes('tampa')) { miles = 45; zone = 'Outside Sarasota/Bradenton'; feeNote = 'Ask Will about travel.'; }
     else if (addr.includes('bradenton') || addr.includes('palmetto')) { miles = 5; zone = 'Bradenton / nearby'; }
     if (!addr.trim()) { corpTravelEstimate.classList.remove('visible'); return; }
     corpTravelEstimate.innerHTML = '<strong>Travel estimate:</strong> ~' + miles + ' mi (' + zone + '). ' + feeNote;
@@ -1636,7 +1574,7 @@
           Topic: topic,
           Message: message,
         }, email);
-        showToast(`Thanks ${name.split(' ')[0]}! Your question was emailed to our team. We’ll reply to ${email}.`);
+        showToast(`Thanks ${name.split(' ')[0]}! Your question was emailed to Will. We’ll reply to ${email}.`);
       } catch (_) {
         showToast(`Thanks ${name.split(' ')[0]}! Question saved. Start the backend to email the team.`);
       }
@@ -1754,11 +1692,11 @@
   const chatQuickReplies = document.getElementById('chatQuickReplies');
 
   const AUTO_REPLIES = {
-    'free 15': "Great choice! Our FREE 15-Min Assisted Mobility Stretch is a perfect intro. You can book it under Book Now → select \"FREE 15-Min Assisted Mobility Stretch\". We come to you in Tampa, Bradenton & Sarasota!",
+    'free 15': "Great choice! Our FREE 15-Min Assisted Mobility Stretch is a perfect intro. You can book it under Book Now → select \"FREE 15-Min Assisted Mobility Stretch\". We come to you in Sarasota & Bradenton!",
     'pricing': "We offer monthly packages for 30-min and 60-min assisted stretching and personal training, with savings when you train more often. Check the Pricing section on this page for full details, or ask about a specific package!",
-    'travel': "We serve Tampa, Bradenton & Sarasota, FL. Travel is FREE in Tampa, Bradenton & Sarasota.",
-    'stretch': "Assisted stretching (PNF) uses our specialized stretch bench so we can safely lengthen muscles beyond what you can do alone — great for back pain, posture, mobility, and recovery. Want to try a free 15-min session?",
-    'book': "You can book right on this website under Book Now. Choose your service, date, and time. Booked slots become unavailable instantly. Need help picking a package? Just ask!",
+    'travel': "We serve Sarasota & Bradenton, FL. Travel is FREE in Sarasota & Bradenton. Virtual sessions anywhere.",
+    'stretch': "Assisted stretching (PNF) uses our specialized stretch bench so we can safely lengthen muscles beyond what you can do alone — great for back tightness, posture, mobility, and recovery. Want to try a free 15-min session?",
+    'book': "You can book right on this website under Book Now. Choose your service, date, and time. Will confirms your exact time by text. Need help picking a package? Just ask!",
     'default': "Thanks for your message! A team member will follow up soon. For a faster response, call or text us at 240-571-7253 or email casseus137@gmail.com. You can also book a session or free stretch directly on this site."
   };
 
@@ -1822,7 +1760,7 @@
       return AUTO_REPLIES['pricing'] + ' Active clients near the end of a package get a 15% loyalty renewal offer automatically.';
     }
     if (t.includes('travel') || t.includes('area') || t.includes('tampa') || t.includes('bradenton') || t.includes('sarasota') || t.includes('location') || t.includes('mileage') || t.includes('fee')) {
-      return AUTO_REPLIES['travel'] + ' Enter your full address or ZIP on the booking form — travel fee and approximate mileage calculate instantly.';
+      return AUTO_REPLIES['travel'] + ' Enter your full address or ZIP on the booking form — Will confirms travel with you.';
     }
     if (t.includes('stretch') || t.includes('pnf') || t.includes('mobility') || t.includes('flexibility')) return AUTO_REPLIES['stretch'];
     if (t.includes('book') || t.includes('schedule') || t.includes('appointment') || t.includes('available') || t.includes('help me')) {

@@ -9,7 +9,6 @@ const path = require('path');
 const { URL } = require('url');
 const net = require('net');
 const tls = require('tls');
-const stripe = require('./stripe');
 
 function loadEnv() {
   const envPath = path.join(__dirname, '.env');
@@ -195,6 +194,8 @@ const MIME = {
   '.webp': 'image/webp',
   '.mp4': 'video/mp4',
   '.md': 'text/plain; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
 };
 
 /**
@@ -210,12 +211,16 @@ function htmlResourceHints(pathname) {
   ];
   // Homepage: also hint the LCP hero image
   if (pathname === '/' || pathname === '/index.html') {
-    links.unshift('</assets/538-hero.webp>; rel=preload; as=image; type=image/webp');
+    links.unshift('</assets/photo-studio-mobility.jpg>; rel=preload; as=image; type=image/jpeg');
   }
   return links;
 }
 
 function serveStatic(req, res, pathname) {
+  if (pathname === '/store.html' || pathname === '/store' || pathname === '/shop' || pathname === '/shop.html') {
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end('<!DOCTYPE html><title>Not found | Casseus Health & Wellness</title><p>That page is gone. <a href="/">Go to casseuswellness.com</a> or call/text 240-571-7253.</p>');
+  }
   let filePath = path.join(SITE_ROOT, pathname === '/' ? 'index.html' : pathname);
   filePath = path.normalize(filePath);
   if (!filePath.startsWith(SITE_ROOT)) { res.writeHead(403); return res.end('Forbidden'); }
@@ -226,8 +231,8 @@ function serveStatic(req, res, pathname) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end('Not found');
     }
-    filePath = path.join(SITE_ROOT, 'index.html');
-    pathname = '/index.html';
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end('<!DOCTYPE html><title>Not found | Casseus Health & Wellness</title><p>Page not found. <a href="/">Go to casseuswellness.com</a> or call/text 240-571-7253.</p>');
   }
   const ext = path.extname(filePath).toLowerCase();
   const isHtml = ext === '.html';
@@ -285,140 +290,10 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/health' && req.method === 'GET') {
-    return sendJson(res, 200, {
-      ok: true, service: 'casseus-backend', smtpConfigured: smtpConfigured(),
-      stripeConfigured: stripe.stripeConfigured(),
-      ownerEmail: OWNER_EMAIL, time: new Date().toISOString(),
-    });
+    return sendJson(res, 200, { ok: true, service: 'casseus-backend', payments: 'request-only', time: new Date().toISOString() });
   }
-
-  if (pathname === '/api/stripe/config' && req.method === 'GET') {
-    return sendJson(res, 200, {
-      ok: true,
-      enabled: stripe.stripeConfigured(),
-      publishableKey: process.env.STRIPE_PUBLISHABLE_KEY || '',
-    });
-  }
-
-  if (pathname === '/api/stripe/create-checkout-session' && req.method === 'POST') {
-    if (!stripe.stripeConfigured()) {
-      return sendJson(res, 503, {
-        ok: false,
-        error: 'Stripe is not configured. Add STRIPE_SECRET_KEY to backend/.env',
-        demo: true,
-      });
-    }
-    try {
-      const body = await readBody(req);
-      const kind = body.kind === 'session' ? 'session' : 'package';
-      let session;
-      if (kind === 'session') {
-        session = await stripe.createSessionCheckout({
-          serviceType: body.serviceType || body.type,
-          location: body.location,
-          date: body.date,
-          time: body.time,
-          customerEmail: body.email,
-          customerName: body.name,
-          successPath: '/index.html',
-          cancelPath: '/index.html#booking',
-          metadata: {
-            phone: body.phone || '',
-            address: body.address || '',
-            notes: (body.notes || '').slice(0, 200),
-          },
-        }, req);
-      } else {
-        if (!stripe.PACKAGES[body.packageId]) {
-          return sendJson(res, 400, { ok: false, error: 'Unknown package' });
-        }
-        session = await stripe.createPackageCheckout({
-          packageId: body.packageId,
-          recurring: !!body.recurring,
-          customerEmail: body.email,
-          customerName: body.name,
-          successPath: '/index.html',
-          cancelPath: '/index.html#pricing',
-          metadata: {
-            phone: body.phone || '',
-            affiliateRef: body.affiliateRef || '',
-            packageId: body.packageId,
-          },
-        }, req);
-      }
-      appendList('stripe_sessions', {
-        id: session.id,
-        kind,
-        packageId: body.packageId || null,
-        email: body.email || null,
-        recurring: !!body.recurring,
-        at: new Date().toISOString(),
-      });
-      return sendJson(res, 200, { ok: true, id: session.id, url: session.url });
-    } catch (err) {
-      console.error('Stripe checkout error:', err.message);
-      return sendJson(res, err.status || 500, { ok: false, error: err.message || 'Checkout failed' });
-    }
-  }
-
-  if (pathname === '/api/stripe/session' && req.method === 'GET') {
-    const url = new URL(req.url, 'http://localhost');
-    const sessionId = url.searchParams.get('session_id');
-    if (!sessionId) return sendJson(res, 400, { ok: false, error: 'session_id required' });
-    if (!stripe.stripeConfigured()) return sendJson(res, 503, { ok: false, error: 'Stripe not configured' });
-    try {
-      const session = await stripe.retrieveSession(sessionId);
-      const paid = session.payment_status === 'paid' || session.status === 'complete';
-      return sendJson(res, 200, {
-        ok: true,
-        paid,
-        status: session.status,
-        payment_status: session.payment_status,
-        customer_email: session.customer_email || (session.customer_details && session.customer_details.email),
-        amount_total: session.amount_total,
-        currency: session.currency,
-        mode: session.mode,
-        metadata: session.metadata || {},
-        packageId: (session.metadata && session.metadata.packageId) || session.client_reference_id,
-      });
-    } catch (err) {
-      return sendJson(res, err.status || 500, { ok: false, error: err.message });
-    }
-  }
-
-  if (pathname === '/api/stripe/webhook' && req.method === 'POST') {
-    const raw = await readRawBody(req);
-    const rawStr = raw.toString('utf8');
-    const verified = stripe.verifyWebhook(rawStr, req.headers['stripe-signature']);
-    if (!verified.ok) return sendJson(res, 400, { ok: false, error: verified.error });
-    const event = verified.event;
-    appendList('stripe_events', { id: event.id, type: event.type, at: new Date().toISOString() });
-    if (event.type === 'checkout.session.completed') {
-      const sess = event.data && event.data.object;
-      appendList('orders', {
-        stripeSessionId: sess && sess.id,
-        email: sess && (sess.customer_email || (sess.customer_details && sess.customer_details.email)),
-        amount: sess && sess.amount_total,
-        metadata: sess && sess.metadata,
-        at: new Date().toISOString(),
-      });
-      if (sess) {
-        const mail = notifyEmail('Stripe payment received', {
-          Session: sess.id,
-          Email: sess.customer_email || '',
-          Amount: sess.amount_total ? ('$' + (sess.amount_total / 100).toFixed(2)) : '',
-          Mode: sess.mode || '',
-          Package: (sess.metadata && sess.metadata.packageId) || '',
-        });
-        await sendMail({ to: OWNER_EMAIL, subject: mail.subject, text: mail.text, html: mail.html });
-      }
-    }
-    return sendJson(res, 200, { ok: true, received: true });
-  }
-
-  if (pathname === '/api/surveys' && req.method === 'GET') {
-    const surveys = readList('surveys');
-    return sendJson(res, 200, { ok: true, count: surveys.length, surveys });
+  if (pathname.startsWith('/api/stripe/')) {
+    return sendJson(res, 410, { ok: false, error: 'Online payment is not active. Call/text Will at 240-571-7253 to arrange payment.' });
   }
 
   if (pathname === '/api/surveys' && req.method === 'POST') {
@@ -457,16 +332,6 @@ async function handleApi(req, res, pathname) {
     return sendJson(res, 200, { ok: true, id: record.id, emailedTo: OWNER_EMAIL, emailSimulated: !!mailResult.simulated });
   }
 
-  if (pathname === '/api/bookings' && req.method === 'GET') {
-    const url = new URL(req.url, 'http://localhost');
-    const date = url.searchParams.get('date');
-    let bookings = readList('bookings');
-    if (date) bookings = bookings.filter((b) => b.date === date);
-    const publicList = bookings.map((b) => ({
-      id: b.id, date: b.date, time: b.time, type: b.type, service: b.service,
-    }));
-    return sendJson(res, 200, { ok: true, count: publicList.length, bookings: publicList });
-  }
 
   if (pathname === '/api/bookings' && req.method === 'POST') {
     const body = await readBody(req);
@@ -575,6 +440,6 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log('  Site:    http://localhost:' + PORT + '/');
   console.log('  Hints:   103 Early Hints + Link preload (HTTP/2 Push is obsolete in browsers)');
   console.log('  SMTP:    ' + (smtpConfigured() ? 'configured' : 'not set — emails simulated in this console'));
-  console.log('  Stripe:  ' + (stripe.stripeConfigured() ? 'configured' : 'not set — checkout falls back to demo mode'));
+  console.log('  Payments: request-only (no online checkout)');
   console.log('  Owner:   ' + OWNER_EMAIL);
 });
