@@ -216,6 +216,40 @@ function htmlResourceHints(pathname) {
   return links;
 }
 
+// Some binary assets were committed through a text-only snapshot push and are
+// stored in the repo as base64 text (e.g. assets/photo-table-stretch.jpg
+// begins "/9j/..."). Serving that text as image/jpeg renders as a broken
+// image with a big empty area. Detect base64-stored binaries and decode
+// them back to real bytes before serving.
+const decodedAssetCache = new Map();
+function readPossiblyBase64Asset(filePath, ext) {
+  if (!['.jpg', '.jpeg', '.png', '.webp', '.mp4'].includes(ext)) return null;
+  const stat = fs.statSync(filePath);
+  const key = filePath + ':' + stat.mtimeMs + ':' + stat.size;
+  if (decodedAssetCache.has(key)) return decodedAssetCache.get(key);
+  const raw = fs.readFileSync(filePath);
+  let result = null;
+  // Real binaries start with magic bytes; base64 text is printable ASCII.
+  const head = raw.subarray(0, 64).toString('ascii');
+  if (/^[A-Za-z0-9+/=\s]+$/.test(head)) {
+    const text = raw.toString('ascii').replace(/\s+/g, '');
+    if (/^[A-Za-z0-9+/]+={0,2}$/.test(text) && text.length % 4 === 0) {
+      const decoded = Buffer.from(text, 'base64');
+      const magicOk =
+        (ext === '.jpg' || ext === '.jpeg')
+          ? decoded[0] === 0xff && decoded[1] === 0xd8
+          : ext === '.png'
+            ? decoded[0] === 0x89 && decoded[1] === 0x50
+            : ext === '.webp'
+              ? decoded.subarray(0, 4).toString('ascii') === 'RIFF'
+              : decoded.subarray(4, 8).toString('ascii') === 'ftyp';
+      if (magicOk) result = decoded;
+    }
+  }
+  decodedAssetCache.set(key, result);
+  return result;
+}
+
 function serveStatic(req, res, pathname) {
   if (pathname === '/store.html' || pathname === '/store' || pathname === '/shop' || pathname === '/shop.html') {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -275,6 +309,12 @@ function serveStatic(req, res, pathname) {
     }
   }
 
+  const decoded = readPossiblyBase64Asset(filePath, ext);
+  if (decoded) {
+    headers['Content-Length'] = decoded.length;
+    res.writeHead(200, headers);
+    return res.end(decoded);
+  }
   res.writeHead(200, headers);
   fs.createReadStream(filePath).pipe(res);
 }
