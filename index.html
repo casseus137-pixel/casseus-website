@@ -1231,6 +1231,54 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
   </section>
 
 
+
+  <!-- Lead magnet: free 5-minute hip opener video (request only; Will sends it personally) -->
+  <section class="services" id="hip-opener">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Free Video</span>
+        <h2>Free 5-Minute Hip Opener</h2>
+        <p>Tight hips from sitting, driving, golf, or training? Request Will's free 5-minute hip opener routine — no equipment, no card, no checkout. Will sends the video to you personally by text or email.</p>
+      </div>
+      <style>
+      #hip-opener .hip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+      #hip-opener .hip-card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(16,40,51,.08);text-align:left}
+      #hip-opener label{display:block;font-weight:600;margin:10px 0 4px;font-size:.92rem}
+      #hip-opener input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;box-sizing:border-box}
+      #hip-opener .hip-note{font-size:.88rem;color:#64748b;margin-top:10px;line-height:1.5}
+      #hip-opener .hip-out{background:#eef3f2;border-radius:9px;padding:12px;margin-top:12px;font-size:.92rem;line-height:1.5}
+      #hip-opener ul{line-height:1.7;padding-left:20px}
+      </style>
+      <div class="hip-grid">
+        <div class="hip-card">
+          <h3>What you get</h3>
+          <ul>
+            <li>A guided 5-minute hip mobility routine you can do at home</li>
+            <li>90/90 rotations, a couch-stretch variation, and glute activation</li>
+            <li>Modifications if your knees or lower back are sensitive</li>
+            <li>Sent by Will himself — not an automated download</li>
+          </ul>
+          <p class="hip-note">Want hands-on help after? Your first 15-minute assisted stretch is free in Sarasota &amp; Bradenton. In-person sessions from $65, virtual from $50. Call/text <a href="tel:2405717253">240-571-7253</a>.</p>
+          <p class="hip-note">General mobility education only — not medical advice. Stop if anything causes sharp pain and check with your clinician.</p>
+        </div>
+        <div class="hip-card">
+          <h3>Request the free video</h3>
+          <form id="hipOpenerForm">
+            <label for="hipName">Full name *</label>
+            <input id="hipName" name="name" required autocomplete="name" placeholder="Your name">
+            <label for="hipPhone">Mobile phone (for text) *</label>
+            <input id="hipPhone" name="phone" required type="tel" autocomplete="tel" placeholder="(555) 555-5555">
+            <label for="hipEmail">Email *</label>
+            <input id="hipEmail" name="email" required type="email" autocomplete="email" placeholder="you@email.com">
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px">Send Me the Free Hip Opener</button>
+          </form>
+          <p class="hip-note">Free request only — no payment, no card, nothing charged on this page. Will replies personally, usually within a few hours, Sunday–Friday 7 AM–7 PM. Prefer now? Text <a href="sms:2405717253?&amp;body=HIP">HIP to 240-571-7253</a>.</p>
+          <div class="hip-out" id="hipOpenerOut" style="display:none" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ClubReady-style member systems -->
   <section class="services" id="systems">
     <div class="container">
@@ -2238,6 +2286,20 @@ document.querySelectorAll('#strength-videos .film-card').forEach(function(card){
     store('casseus_leads',lead);var o=$('sysLeadOut');o.style.display='block';
     o.textContent='Thanks, '+lead.name+'! Will will text '+lead.phone+' to confirm your free 15-min stretch. Prefer now? Call 240-571-7253.';
     window.location.href=mail('Free stretch request: '+lead.name,JSON.stringify(lead,null,2));});
+
+  // Lead magnet: 5-minute hip opener (request only; Will sends video personally, no download)
+  var hf=$('hipOpenerForm');
+  if(hf)hf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(hf);
+    var lead={name:d.get('name'),phone:d.get('phone'),email:d.get('email'),offer:'Free 5-minute hip opener video',stage:'requested',at:new Date().toISOString()};
+    store('casseus_hip_opener_leads',lead);
+    var o=$('hipOpenerOut');o.style.display='block';o.textContent='Sending your request\u2026';
+    fetch('/api/notify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'hip_opener_lead',title:'Free 5-minute hip opener video request',fields:{Name:lead.name,Phone:lead.phone,Email:lead.email,Offer:lead.offer},replyTo:lead.email})})
+    .then(function(r){if(!r.ok)throw new Error('notify failed');return r.json();})
+    .then(function(){o.textContent='Got it, '+lead.name+'! Will will personally text/email your free 5-minute hip opener video shortly (Sun\u2013Fri 7 AM\u20137 PM). Want it faster? Text HIP to 240-571-7253.';hf.reset();})
+    .catch(function(){o.textContent='Request saved on this device, but it did not reach Will yet. Tap below to send it directly \u2014 Will will reply with the video.';
+      var a=document.createElement('a');a.className='btn btn-primary btn-block';a.style.marginTop='10px';a.textContent='Email Will My Request';
+      a.href=mail('Free hip opener video request: '+lead.name,'Name: '+lead.name+'\nPhone: '+lead.phone+'\nEmail: '+lead.email+'\nPlease send me the free 5-minute hip opener video.');
+      o.appendChild(document.createElement('br'));o.appendChild(a);});});
   // Reminders
   var rf=$('sysReminderForm');
   if(rf)rf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(rf);
