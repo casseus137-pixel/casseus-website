@@ -146,9 +146,133 @@ h1,h2,h3,h4,.logo-main,.stat-num{font-family:Montserrat,system-ui,sans-serif}
       <div class="hero-cta">
         <a href="#booking" class="btn btn-primary">Book Free 15-Min Stretch</a>
         <a href="#pricing" class="btn btn-outline">View Packages</a>
-        <a href="https://plaza-kite-monarch-fjord.grok.me" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Tap your country on the globe">🌍 Tap your country on the globe</a>
       </div>
-      <p class="hero-sub" style="margin-top:-28px;margin-bottom:40px;font-weight:600">Where in the world are you moving from? Tap your country on the globe and put your home on the map.</p>
+      <!-- Casseus sticky country picker: selection saved on visitor device -->
+      <div class="country-picker" id="countryPicker">
+        <style>
+        .country-picker{max-width:560px;margin:-16px 0 40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:18px;backdrop-filter:blur(8px)}
+        .country-picker-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+        .cp-globe{flex:0 0 58px;width:58px;height:58px;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 28%,#9fd8c9,#2e7d6b 45%,#123c4d 78%);box-shadow:inset -10px -8px 18px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.25);overflow:hidden}
+        .cp-globe:before,.cp-globe:after{content:"";position:absolute;inset:6px 16px;border:1.5px solid rgba(255,255,255,.55);border-radius:50%}
+        .cp-globe:after{inset:16px 4px}
+        .cp-pin{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%);font-size:20px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+        .country-picker h2{color:#fff;font-size:1.15rem;margin:0 0 2px}
+        .country-picker p{color:rgba(255,255,255,.85);font-size:.95rem;margin:0}
+        .cp-saved{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(91,138,120,.25);border:1px solid rgba(159,216,201,.6);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:700}
+        .cp-saved.show{display:flex}
+        .cp-change{margin-left:auto;background:#fff;color:#123c4d;border:0;border-radius:50px;padding:7px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+        .cp-search{width:100%;padding:13px 16px;border-radius:50px;border:2px solid transparent;font-size:1rem;font-family:inherit;outline:none}
+        .cp-search:focus{border-color:#9fd8c9}
+        .cp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+        .cp-chip,.cp-result{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:50px;padding:8px 13px;cursor:pointer;font-family:inherit;font-weight:600}
+        .cp-chip:hover,.cp-result:hover,.cp-chip[aria-pressed="true"]{background:#5b8a78;border-color:#9fd8c9}
+        .cp-results{display:none;max-height:220px;overflow:auto;margin-top:10px;background:rgba(10,37,64,.92);border-radius:14px;padding:8px}
+        .cp-results.show{display:block}
+        .cp-result{display:block;width:100%;text-align:left;border-radius:10px;border-color:transparent;background:transparent;padding:10px 12px}
+        .cp-note{font-size:.82rem!important;margin-top:10px!important;color:rgba(255,255,255,.65)!important}
+        </style>
+        <div class="country-picker-head">
+          <div class="cp-globe" aria-hidden="true"><span class="cp-pin">📍</span></div>
+          <div>
+            <h2>🌍 Where in the world are you moving from?</h2>
+            <p>Tap your country and put your home on the map — it sticks, even after you leave and come back.</p>
+          </div>
+        </div>
+        <div class="cp-saved" id="cpSaved" role="status" aria-live="polite">
+          <span id="cpSavedText"></span>
+          <button type="button" class="cp-change" id="cpChange">Change</button>
+        </div>
+        <label class="sr-only" for="cpSearch" style="position:absolute;left:-9999px">Search for your country</label>
+        <input class="cp-search" id="cpSearch" type="search" placeholder="Search your country…" autocomplete="off" aria-controls="cpResults" aria-expanded="false">
+        <div class="cp-chips" id="cpChips" aria-label="Popular countries"></div>
+        <div class="cp-results" id="cpResults" role="listbox" aria-label="Country results"></div>
+        <p class="cp-note">Saved on this device only — no account, no tracking form. Virtual sessions from $50, wherever home is.</p>
+        <script>
+        (function(){
+          var KEY='casseus-home-country';
+          var CODES='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' ');
+          var names;
+          try{names=new Intl.DisplayNames(['en'],{type:'region'});}catch(e){names=null;}
+          function flag(code){return code.replace(/./g,function(c){return String.fromCodePoint(127397+c.charCodeAt(0));});}
+          var countries=CODES.map(function(code){
+            var name=code;
+            try{name=(names&&names.of(code))||code;}catch(e){}
+            return {code:code,name:name};
+          }).sort(function(a,b){return a.name.localeCompare(b.name);});
+          var search=document.getElementById('cpSearch'),
+              results=document.getElementById('cpResults'),
+              chips=document.getElementById('cpChips'),
+              saved=document.getElementById('cpSaved'),
+              savedText=document.getElementById('cpSavedText');
+          function renderSaved(){
+            var raw=null;
+            try{raw=localStorage.getItem(KEY);}catch(e){}
+            if(!raw){saved.classList.remove('show');return null;}
+            try{
+              var v=JSON.parse(raw);
+              if(!v||!v.code||!v.name)throw 0;
+              savedText.textContent='📍 Your home on the map: '+flag(v.code)+' '+v.name+' — saved ✓';
+              saved.classList.add('show');
+              search.value=v.name;
+              Array.prototype.forEach.call(chips.children,function(b){
+                b.setAttribute('aria-pressed',b.dataset.code===v.code?'true':'false');
+              });
+              return v;
+            }catch(e){saved.classList.remove('show');return null;}
+          }
+          function pick(c){
+            try{localStorage.setItem(KEY,JSON.stringify({code:c.code,name:c.name}));}catch(e){}
+            results.classList.remove('show');
+            search.setAttribute('aria-expanded','false');
+            renderSaved();
+          }
+          function showResults(q){
+            q=(q||'').trim().toLowerCase();
+            results.innerHTML='';
+            if(!q){results.classList.remove('show');search.setAttribute('aria-expanded','false');return;}
+            var hits=countries.filter(function(c){return c.name.toLowerCase().indexOf(q)>-1||c.code.toLowerCase()===q;}).slice(0,30);
+            if(!hits.length){
+              var d=document.createElement('div');
+              d.style.cssText='color:#fff;padding:10px 12px';
+              d.textContent='No country found — try another spelling.';
+              results.appendChild(d);
+            }
+            hits.forEach(function(c){
+              var b=document.createElement('button');
+              b.type='button';b.className='cp-result';b.setAttribute('role','option');
+              b.textContent=flag(c.code)+' '+c.name;
+              b.addEventListener('click',function(){pick(c);});
+              results.appendChild(b);
+            });
+            results.classList.add('show');
+            search.setAttribute('aria-expanded','true');
+          }
+          ['US','HT','CA','GB','FR','DO','JM','MX','BR','IN'].forEach(function(code){
+            var c=countries.filter(function(x){return x.code===code;})[0];
+            if(!c)return;
+            var b=document.createElement('button');
+            b.type='button';b.className='cp-chip';b.dataset.code=code;
+            b.setAttribute('aria-pressed','false');
+            b.textContent=flag(code)+' '+c.name;
+            b.addEventListener('click',function(){pick(c);});
+            chips.appendChild(b);
+          });
+          search.addEventListener('input',function(){showResults(search.value);});
+          search.addEventListener('focus',function(){if(search.value)showResults(search.value);});
+          document.addEventListener('click',function(e){
+            if(!document.getElementById('countryPicker').contains(e.target)){
+              results.classList.remove('show');
+              search.setAttribute('aria-expanded','false');
+            }
+          });
+          document.getElementById('cpChange').addEventListener('click',function(){
+            try{localStorage.removeItem(KEY);}catch(e){}
+            search.value='';renderSaved();search.focus();
+          });
+          renderSaved();
+        })();
+        </script>
+      </div>
       <div class="hero-stats">
         <div class="stat">
           <span class="stat-num">1-on-1</span>
